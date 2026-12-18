@@ -27,6 +27,24 @@ return {
 			require("telescope").setup({
 				defaults = {
 					wrap_results = true,
+					-- --hidden: search dotfiles/dot-dirs (e.g. stow's nvim/.config/...); still skip .git
+					vimgrep_arguments = {
+						"rg",
+						"--color=never",
+						"--no-heading",
+						"--with-filename",
+						"--line-number",
+						"--column",
+						"--smart-case",
+						"--hidden",
+						"--glob",
+						"!**/.git/*",
+					},
+				},
+				pickers = {
+					find_files = {
+						find_command = { "rg", "--files", "--hidden", "--glob", "!**/.git/*" },
+					},
 				},
 				extensions = {
 					fzf = {},
