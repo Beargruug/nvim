@@ -13,7 +13,11 @@ return {
 	{
 		"sindrets/diffview.nvim",
 		cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory", "DiffviewToggleFiles" },
-		keys = { "<leader>dv", "<leader>dq" },
+		-- rhs must live here, not in remap.lua: lazy deletes rhs-less `keys` mappings on load
+		keys = {
+			{ "<leader>dv", "<cmd>DiffviewOpen<CR>", desc = "Diffview open" },
+			{ "<leader>dq", "<cmd>DiffviewClose<CR>", desc = "Diffview close" },
+		},
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 	},
 
