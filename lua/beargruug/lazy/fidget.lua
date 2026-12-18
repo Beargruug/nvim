@@ -6,7 +6,7 @@ return {
 			window = {
 				winblend = 0,
 				relative = "editor",
-				align = "top",
+				align = "bottom_right",
 			},
 		},
 	},

@@ -31,6 +31,11 @@ return {
 		dir = "~/personal/skipper.nvim",
 	},
 	{
+		dir = "~/personal/prview.nvim",
+		cmd = "PR",
+		dependencies = { "sindrets/diffview.nvim", "nvim-telescope/telescope.nvim" },
+	},
+	{
 		dir = "~/personal/xls-viewer.nvim",
 		config = function()
 			require("xls-viewer").setup()
